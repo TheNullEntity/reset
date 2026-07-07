@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Welcome Back</title>
+
+<style>
+body{
+    background:#000;
+    color:#fff;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    font-family:Georgia, serif;
+    margin:0;
+}
+
+.container{
+    max-width:700px;
+}
+
+#timer{
+    margin-top:30px;
+    font-size:2em;
+    letter-spacing:3px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <p>Searching for a world that does not exist.</p>
+
+    <p>How do you know this one does?</p>
+
+    <p>Reset in:</p>
+
+    <div id="timer">01:00:00</div>
+</div>
+
+<script>
+let time = 3600; // 1 hour
+
+const timer = document.getElementById("timer");
+
+const interval = setInterval(() => {
+    let h = Math.floor(time / 3600);
+    let m = Math.floor((time % 3600) / 60);
+    let s = time % 60;
+
+    timer.textContent =
+        String(h).padStart(2, "0") + ":" +
+        String(m).padStart(2, "0") + ":" +
+        String(s).padStart(2, "0");
+
+    if (time <= 0) {
+        clearInterval(interval);
+        document.body.innerHTML = `
+        <div style="color:white;text-align:center;font-family:Georgia,serif;">
+            <p>Welcome back.</p>
+        </div>`;
+    }
+
+    time--;
+}, 1000);
+</script>
+
+</body>
+</html>
